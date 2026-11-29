@@ -2,6 +2,16 @@
 
 Alle nennenswerten Änderungen an greengrade. Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen an [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.5.1] - 2026-11-29
+
+### Neu
+- **Fotos im Vollbild:** Antippen eines Fotos öffnet es bildschirmfüllend in voller Auflösung, im Eintrag, auf der Sortenseite, in den Fotos im Bearbeiten-Formular und bei gemeldeten Fotos in der Moderation. In Übersicht und öffentlicher Liste öffnet Antippen weiterhin den Eintrag bzw. die Sorte.
+  - Wischen zum nächsten oder vorherigen Foto, am Computer mit den Pfeiltasten oder Pfeilen am Rand
+  - Zoomen per Doppeltippen, mit zwei Fingern oder mit dem Mausrad, gezoomt verschieben
+  - Schließen über das X, nach unten wischen, Esc oder die Zurück-Taste (auch in der installierten App)
+  - Die benachbarten Fotos werden vorgeladen, damit das Wischen ohne Wartezeit geht
+- Ein Symbol oben rechts am großen Foto zeigt, dass es sich vergrößern lässt.
+
 ## [1.5.0] - 2026-11-20
 
 ### Neu
@@ -16,6 +26,7 @@ Alle nennenswerten Änderungen an greengrade. Das Format orientiert sich an [Kee
 - Ändert man den Hersteller eines geteilten Eintrags, wandert die öffentliche Bewertung mit zur passenden Sorte. Entfernen lässt er sich nur, solange der Eintrag nicht geteilt ist.
 - Meldungen, Benachrichtigungen und das Moderationsprotokoll nennen die Sorte mit Hersteller ("Lemon Sorbet · Bathera").
 - Landingpage, Datenschutzerklärung und Nutzungsbedingungen nennen den Hersteller bzw. Breeder als öffentliche Angabe beim Teilen (Stand 20. November 2026).
+- README: Funktionsliste ergänzt, Social Login genauer beschrieben (die Anbieter schicken Profildaten mit, greengrade verwirft sie), nginx-Beispiel ohne fest eingeschaltetes HTTP/2.
 
 ### Migration
 - Läuft beim Start automatisch (004). Die bisherigen Freitexte "Hersteller" und "Breeder" werden übernommen und zusammengeführt. Wurde eine Sorte bisher mit verschiedenen Herstellern bewertet, wird sie aufgeteilt; die Sorte mit den meisten öffentlichen Bewertungen behält ihre Adresse. Bewertungen, Meldungen, Grows und Titelbilder wandern mit. Einträge ohne Angabe landen bei "ohne Angabe".
@@ -139,6 +150,7 @@ Erste Version.
 - Datenexport und sofortiges Löschen des Kontos
 - Statische Landingpage, drei gehärtete Container mit Docker Compose
 
+[1.5.1]: https://github.com/Br0kenByDesign/Greengrade/releases/tag/v1.5.1
 [1.5.0]: https://github.com/Br0kenByDesign/Greengrade/releases/tag/v1.5.0
 [1.4.1]: https://github.com/Br0kenByDesign/Greengrade/releases/tag/v1.4.1
 [1.4.0]: https://github.com/Br0kenByDesign/Greengrade/releases/tag/v1.4.0
