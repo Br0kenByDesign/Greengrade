@@ -1,6 +1,7 @@
 <script>
   import { DRAFT_KEY } from '../lib/local.js';
   import { api, photoURL } from '../lib/api.js';
+  import { openLightbox } from '../lib/lightbox.svelte.js';
   import { session } from '../lib/session.svelte.js';
   import { route, go } from '../lib/router.svelte.js';
   import { today, parseNum, date } from '../lib/format.js';
@@ -158,7 +159,7 @@
         </div>
         <div class="full"><span class="flabel">Fotos</span>
           <div class="drop">
-            {#each existing as p (p.id)}<div class="thumbwrap"><div class="thumb"><img src={photoURL(p.id)} alt=""></div><button type="button" class="x" aria-label="Foto löschen" onclick={() => removeExisting(p.id)}>×</button></div>{/each}
+            {#each existing as p, i (p.id)}<div class="thumbwrap"><div class="thumb"><button type="button" class="zoomable" onclick={() => openLightbox(existing.map(x => x.id), i, f.strainName)} aria-label="Foto {i + 1} im Vollbild öffnen"><img src={photoURL(p.id, true)} alt=""></button></div><button type="button" class="x" aria-label="Foto löschen" onclick={() => removeExisting(p.id)}>×</button></div>{/each}
             {#each pending as p, i (p.url)}<div class="thumbwrap"><div class="thumb"><img src={p.url} alt=""></div><button type="button" class="x" aria-label="Foto entfernen" onclick={() => removePending(i)}>×</button></div>{/each}
             {#if existing.length + pending.length < 12}
               <label class="add" aria-label="Foto hinzufügen"><Icon name="camera" size={22} /><input type="file" accept="image/*" multiple hidden onchange={addPhotos}></label>
@@ -291,7 +292,7 @@
                 <span class="flabel">Foto auf der Sortenseite zeigen <span class="muted" style="font-weight:400">(optional)</span></span>
                 <div class="pickphotos">
                   <button type="button" class="none" class:on={!share.photo} onclick={() => (share.photo = null)}>Kein Foto</button>
-                  {#each existing as p}<button type="button" class:on={share.photo?.id === p.id} onclick={() => (share.photo = { id: p.id })} aria-label="Foto wählen"><img src={photoURL(p.id)} alt=""></button>{/each}
+                  {#each existing as p}<button type="button" class:on={share.photo?.id === p.id} onclick={() => (share.photo = { id: p.id })} aria-label="Foto wählen"><img src={photoURL(p.id, true)} alt=""></button>{/each}
                   {#each pending as p, i}<button type="button" class:on={share.photo?.pending === i} onclick={() => (share.photo = { pending: i })} aria-label="Foto wählen"><img src={p.url} alt=""></button>{/each}
                 </div>
               </div>

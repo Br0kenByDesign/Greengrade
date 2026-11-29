@@ -1,5 +1,6 @@
 <script>
   import { api, photoURL } from '../lib/api.js';
+  import { openLightbox } from '../lib/lightbox.svelte.js';
   import { session } from '../lib/session.svelte.js';
   import { date } from '../lib/format.js';
   import { notify } from '../lib/toast.svelte.js';
@@ -79,7 +80,7 @@
         </div>
         {#if r.details}<p class="muted" style="font-size:14px">{r.details}</p>{/if}
         {#if r.target === 'comment'}<p class="notes" style="background:var(--surface);border-radius:10px;padding:10px 12px;white-space:pre-line">{r.content || '(Kommentar nicht mehr vorhanden)'}</p>
-        {:else if r.target === 'photo'}{#if r.photoId}<div class="mini-img"><img src={photoURL(r.photoId)} alt="Gemeldetes Foto"></div>{:else}<p class="muted">(Foto nicht mehr vorhanden)</p>{/if}{/if}
+        {:else if r.target === 'photo'}{#if r.photoId}<div class="mini-img"><button class="zoomable" onclick={() => openLightbox([r.photoId], 0, r.strainName)} aria-label="Gemeldetes Foto im Vollbild öffnen"><img src={photoURL(r.photoId, true)} alt="Gemeldetes Foto"></button></div>{:else}<p class="muted">(Foto nicht mehr vorhanden)</p>{/if}{/if}
         {#if status === 'open'}
           {#if r.target === 'name'}
             {#if renameFor[r.id]}
@@ -146,7 +147,7 @@
       {#if !pinPhotos.length}<p class="muted">Für diese Sorte gibt es keine geteilten Fotos.</p>{/if}
       <div class="pickphotos">
         <button class="none" class:on={!pinFor.pinnedPhotoId} onclick={() => pin(null)}>Automatisch</button>
-        {#each pinPhotos as p}<button class:on={pinFor.pinnedPhotoId === p} onclick={() => pin(p)} aria-label="Foto wählen"><img src={photoURL(p)} alt=""></button>{/each}
+        {#each pinPhotos as p}<button class:on={pinFor.pinnedPhotoId === p} onclick={() => pin(p)} aria-label="Foto wählen"><img src={photoURL(p, true)} alt=""></button>{/each}
       </div>
       <div><button class="btn btn-ghost" onclick={() => (pinFor = null)}>Schließen</button></div>
     </div>

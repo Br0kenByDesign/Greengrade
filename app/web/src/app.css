@@ -378,3 +378,29 @@ legend{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:
 .install-hint .close{border:0;background:none;color:var(--muted);cursor:pointer;padding:4px;font-size:20px;line-height:1;margin:-4px -4px 0 0}
 .codebox{display:grid;gap:10px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
 .codebox .field input{font:600 22px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.3em;text-transform:uppercase;text-align:center}
+
+/* full-screen photo viewer */
+.lb{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;color:#fff;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);animation:lbIn .18s ease-out}
+@keyframes lbIn{from{opacity:0}}
+.lb-bg{position:absolute;inset:0;background:#0b0d0c;z-index:0}
+.lb-stage,.lb-hint{position:relative;z-index:1}
+.lb-top{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;position:relative;z-index:2}
+.lb-count{font-size:14px;opacity:.8;padding-left:6px;font-variant-numeric:tabular-nums}
+.lb-btn{width:44px;height:44px;border-radius:999px;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}
+.lb-btn:hover{background:rgba(255,255,255,.2)}
+.lb-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lb-btn:disabled{opacity:.25;cursor:default}
+.lb-stage{flex:1;overflow:hidden;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:zoom-in}
+.lb-stage img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain;display:block;will-change:transform;-webkit-touch-callout:none;pointer-events:none}
+.lb-stage img.anim{transition:transform .22s ease-out}
+.lb-spin{position:absolute;border-color:rgba(255,255,255,.25);border-top-color:#fff}
+.lb-nav{position:absolute;top:50%;margin-top:-22px;z-index:2}
+.lb-prev{left:14px}.lb-next{right:14px}
+.lb-hint{text-align:center;font-size:12.5px;opacity:.55;padding:8px 12px 14px;margin:0}
+@media (hover:none){.lb-nav{display:none}}
+@media (prefers-reduced-motion:reduce){.lb,.lb-stage img.anim{animation:none;transition:none}}
+/* tappable photos on detail pages */
+.zoomable{all:unset;display:block;width:100%;height:100%;cursor:zoom-in;position:relative}
+.zoomable:focus-visible{outline:3px solid var(--leaf);outline-offset:-3px;border-radius:inherit}
+.zoomable .zbadge{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;pointer-events:none}

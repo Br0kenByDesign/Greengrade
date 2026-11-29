@@ -1,5 +1,6 @@
 <script>
   import { api, photoURL } from '../lib/api.js';
+  import { openLightbox } from '../lib/lightbox.svelte.js';
   import { go } from '../lib/router.svelte.js';
   import { score, date, SOURCE, FORM, CATS, genetics, today, parseNum } from '../lib/format.js';
   import { notify } from '../lib/toast.svelte.js';
@@ -70,9 +71,9 @@
 {#if !data}{#if !err}<div class="spinner"></div>{/if}{:else}
   <div class="dhero">
     <div class="gallery">
-      <div class="big"><StrainImage name={e.strainName} photoId={data.photos[sel]?.id} thumb={false} /></div>
+      <div class="big">{#if data.photos.length}<button class="zoomable" onclick={() => openLightbox(data.photos.map(p => p.id), sel, e.strainName)} aria-label="Foto im Vollbild öffnen"><StrainImage name={e.strainName} photoId={data.photos[sel]?.id} thumb={false} /><span class="zbadge"><Icon name="expand" size={16} /></span></button>{:else}<StrainImage name={e.strainName} />{/if}</div>
       {#if data.photos.length > 1}
-        <div class="row">{#each data.photos as p, i}<button class:on={i === sel} onclick={() => (sel = i)} aria-label="Foto {i + 1}"><img src={photoURL(p.id)} alt=""></button>{/each}</div>
+        <div class="row">{#each data.photos as p, i}<button class:on={i === sel} onclick={() => (sel = i)} aria-label="Foto {i + 1}"><img src={photoURL(p.id, true)} alt=""></button>{/each}</div>
       {/if}
     </div>
     <div>

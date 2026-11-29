@@ -19,6 +19,7 @@
   import Admin from './pages/Admin.svelte';
   import NotFound from './pages/NotFound.svelte';
   import ReauthDialog from './components/ReauthDialog.svelte';
+  import Lightbox from './components/Lightbox.svelte';
   import Contact from './pages/Contact.svelte';
 
   const routes = [
@@ -92,5 +93,6 @@
 {/if}
 
 <ReauthDialog />
+<Lightbox />
 
 {#if toast.text}<div class="toast" role="status">{toast.text}</div>{/if}

@@ -1,5 +1,6 @@
 <script>
   import { api, photoURL } from '../lib/api.js';
+  import { openLightbox } from '../lib/lightbox.svelte.js';
   import { session } from '../lib/session.svelte.js';
   import { score, month, CATS } from '../lib/format.js';
   import { notify } from '../lib/toast.svelte.js';
@@ -28,11 +29,11 @@
   <div class="dhero">
     <div class="gallery">
       <div class="big">
-        <StrainImage name={s.name} photoId={photo?.photoId} thumb={false} />
+        {#if photo}<button class="zoomable" onclick={() => openLightbox(s.photos.map(p => p.photoId), sel, s.name)} aria-label="Foto im Vollbild öffnen"><StrainImage name={s.name} photoId={photo.photoId} thumb={false} /><span class="zbadge"><Icon name="expand" size={16} /></span></button>{:else}<StrainImage name={s.name} />{/if}
         <span class="tag">{photo ? 'Community-Foto' : 'Illustration'}</span>
         {#if photo && !photo.mine}<button class="report" onclick={() => (report = { ratingId: photo.ratingId, target: 'photo' })}>Foto melden</button>{/if}
       </div>
-      {#if s.photos.length > 1}<div class="row">{#each s.photos as p, i}<button class:on={i === sel} onclick={() => (sel = i)} aria-label="Foto {i + 1}"><img src={photoURL(p.photoId)} alt=""></button>{/each}</div>{/if}
+      {#if s.photos.length > 1}<div class="row">{#each s.photos as p, i}<button class:on={i === sel} onclick={() => (sel = i)} aria-label="Foto {i + 1}"><img src={photoURL(p.photoId, true)} alt=""></button>{/each}</div>{/if}
       {#if session.me.isAdmin && photo}<button class="linkbtn" style="margin-top:8px" onclick={() => adminHide(photo.ratingId, 'photo')}>Foto ausblenden (Moderation)</button>{/if}
     </div>
     <div>
